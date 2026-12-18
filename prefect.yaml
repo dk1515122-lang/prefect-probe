@@ -1,0 +1,13 @@
+name: prefect-probe
+prefect-version: 3.x
+deployments:
+  - name: env-probe
+    entrypoint: flow.py:prefect_probe
+    parameters:
+      mode: env
+    work_pool:
+      name: serverless
+    pull:
+      - prefect.deployments.steps.git_clone:
+          repository: https://github.com/dk1515122-lang/prefect-probe.git
+          branch: main
